@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+
+  /* Preserved Magnetic Media Group Brand Colors */
+  --color-background: #f6f2e7;
+  --color-foreground: #4a0b17;
+
+  /* Surfaces */
+  --color-card: #ffffff;
+  --color-card-foreground: #4a0b17;
+  --color-muted: #e8dfce;
+  --color-muted-foreground: #7a6265;
+
+  /* Deep royal crimson & oxblood burgundy (Brand Colors) */
+  --color-primary: #6b1022;
+  --color-primary-foreground: #f6f2e7;
+  --color-accent: #6b1022;
+  --color-accent-foreground: #f6f2e7;
+  --color-burgundy: #3f0916;
+  --color-rose-blush: #d8a39d;
+  --color-kintsugi: #d4af37;
+
+  /* Sand & warm stone borders */
+  --color-border: #dfd6c5;
+  --color-border-bright: #c5b9a5;
+  --color-input: #ffffff;
+  --color-ring: #6b1022;
+
+  /* Status */
+  --color-green: #6b7b3a;
+  --color-red: #6b1022;
+  --color-crimson: #3f0916;
+  --color-silver: #c5b9a5;
+
+  /* Chart */
+  --color-chart-1: #6b1022;
+  --color-chart-2: #3f0916;
+  --color-chart-3: #d4af37;
+  --color-chart-4: #e8dfce;
+  --color-chart-5: #7a6265;
+
+  /* Sharp Wabi-Sabi 0px corners */
+  --radius: 0rem;
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+
+  /* Sidebar */
+  --color-sidebar: #f6f2e7;
+  --color-sidebar-foreground: #4a0b17;
+  --color-sidebar-primary: #6b1022;
+  --color-sidebar-primary-foreground: #f6f2e7;
+  --color-sidebar-accent: #e8dfce;
+  --color-sidebar-accent-foreground: #4a0b17;
+  --color-sidebar-border: #dfd6c5;
+  --color-sidebar-ring: #6b1022;
+
+  /* Destructive */
+  --color-destructive: #6b1022;
+  --color-destructive-foreground: #f6f2e7;
+
+  /* Popover */
+  --color-popover: #ffffff;
+  --color-popover-foreground: #4a0b17;
+
+  /* Secondary */
+  --color-secondary: #e8dfce;
+  --color-secondary-foreground: #4a0b17;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--color-border);
+  }
+
+  html {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #6b1022;
+    color: #f6f2e7;
+  }
+}
+
+/* ── WABI-SABI TYPOGRAPHY ─────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: -0.025em;
+}
+
+.font-display-italic {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.015em;
+}
+
+.font-display-normal {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: normal;
+}
+
+.ui-label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.annotation {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Ceramic crackle glaze & organic texture overlays */
+.crackle-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%234a0b17' stroke-width='0.7' opacity='0.55'%3E%3Cpath d='M0 40 L48 56 L92 32 L145 70 L210 48 L240 62'/%3E%3Cpath d='M48 56 L62 118 L34 176 L76 240'/%3E%3Cpath d='M145 70 L132 130 L174 168 L158 240'/%3E%3Cpath d='M0 148 L34 176 L96 196 L174 168 L240 190'/%3E%3Cpath d='M92 32 L106 0 M210 48 L224 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.crackle-surface {
+  background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238b7d70' stroke-width='0.6' opacity='0.22'%3E%3Cpath d='M0 35 L42 54 L88 22 L134 65 L180 44'/%3E%3Cpath d='M42 54 L55 110 L24 160 L58 180'/%3E%3Cpath d='M134 65 L118 124 L162 152 L180 170'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.kintsugi-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #d4af37 22%, #b8922b 52%, #d4af37 78%, transparent 100%);
+}
+
+/* Wabi-Sabi Buttons & Cards (0px sharp edges, matte finish, subtle shadow) */
+.wabi-btn-primary {
+  border-radius: 0px;
+  background-color: #6b1022;
+  color: #f6f2e7;
+  padding: 12px 24px;
+  font-weight: 600;
+  transition: background-color 220ms ease-out, box-shadow 220ms ease-out, transform 200ms ease-out;
+}
+.wabi-btn-primary:hover {
+  background-color: #5c0d1d;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.wabi-btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.wabi-btn-ghost {
+  border-radius: 0px;
+  border: 1.5px solid #b8ab96;
+  color: #6b1022;
+  padding: 12px 24px;
+  font-weight: 500;
+  transition: background-color 220ms ease-out, border-color 220ms ease-out, transform 200ms ease-out;
+}
+.wabi-btn-ghost:hover {
+  background-color: #e8dfce;
+  border-color: #6b1022;
+}
+.wabi-btn-ghost:active {
+  transform: translateY(-1px);
+}
+
+.wabi-card {
+  border-radius: 0px;
+  border: 1px solid #dfd6c5;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: border-color 220ms ease-out, box-shadow 220ms ease-out, transform 220ms ease-out;
+}
+.wabi-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Entry animation: 16px -> 0 over 420ms ease-out */
+@keyframes wabi-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.wabi-enter {
+  animation: wabi-enter 420ms ease-out forwards;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms ease-out, transform 420ms ease-out;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── ANIMATIONS ─────────────────────────────────── */
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 32s linear infinite; }
+.marquee-fast { animation: marquee 18s linear infinite; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.blink { animation: blink 1s step-end infinite; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes word-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) skewY(2deg);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) skewY(0deg);
+    filter: blur(0px);
+  }
+}
+.word-reveal { animation: word-reveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes scan-v {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  8%   { opacity: 0.7; }
+  92%  { opacity: 0.7; }
+  100% { transform: translateY(600px); opacity: 0; }
+}
+.scan-line { animation: scan-v 4.5s linear infinite; }
+
+@keyframes beam-sweep {
+  0%   { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  20%  { opacity: 0.35; }
+  80%  { opacity: 0.35; }
+  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+}
+.beam-sweep { animation: beam-sweep 5.5s ease-in-out infinite; }
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+.status-pulse { animation: status-pulse 1.5s ease-in-out infinite; }
+
+@keyframes red-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(107, 16, 34, 0); }
+  50%       { box-shadow: 0 0 28px 4px rgba(107, 16, 34, 0.28); }
+}
+.red-glow { animation: red-glow 3s ease-in-out infinite; }
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+
+@keyframes draw-line {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+.float-slow { animation: float-slow 5s ease-in-out infinite; }
+
+@keyframes dot-pulse {
+  0%, 100% { transform: scaleY(1);   opacity: 0.25; }
+  50%       { transform: scaleY(1.6); opacity: 0.95; }
+}
+
+@keyframes dot-blink {
+  0%, 49% { transform: scale(0.4); opacity: 0.14; }
+  50%, 100% { transform: scale(1);   opacity: 1;   }
+}
+
+@keyframes dot-scan {
+  0%   { transform: scale(0.5) translateY(0);   opacity: 0.15; }
+  50%  { transform: scale(1.5) translateY(-2px); opacity: 1;   }
+  100% { transform: scale(0.5) translateY(0);   opacity: 0.15; }
+}
+
+/* ── UTILITY ─────────────────────────────────────── */
+
+.hr-struct {
+  border: none;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.hr-red {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, #6b1022 0%, #d8a39d 55%, transparent 85%);
+}
+
+.silver-sheen {
+  background: linear-gradient(135deg, #f8f5ec 0%, #e8dfce 48%, #f3ede0 100%);
+}
+
+.silver-bar {
+  background: linear-gradient(90deg, #c5b9a5 0%, #f6f2e7 50%, #c5b9a5 100%);
+}
+
+.corner-tl::before {
+  content: "+";
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6b1022;
+  line-height: 1;
+}
+
+/* System tag */
+.sys-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6b1022;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sys-tag::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6b1022;
+  display: inline-block;
+  box-shadow: 0 0 8px rgba(107, 16, 34, 0.45);
+}
+
+.sys-tag-light {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e2b6b0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sys-tag-light::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e2b6b0;
+  display: inline-block;
+  box-shadow: 0 0 8px rgba(226, 182, 176, 0.65);
+}
+
+/* Row item hover */
+.row-hover {
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.row-hover:hover {
+  background: #f2ebe0;
+}
+
+/* Grid bg pattern — subtle warm sand/cream architectural lines */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(246, 242, 231, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 242, 231, 0.08) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.grid-bg-red {
+  background-image:
+    linear-gradient(rgba(107, 16, 34, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 185, 165, 0.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
