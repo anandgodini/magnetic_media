@@ -84,7 +84,7 @@ export function FounderSection() {
           {/* Left — Sharp 0px Architectural Billboard Monument */}
           <div
             data-gsap="scale-reveal"
-            className="border border-white/15 p-8 bg-[#350712] flex flex-col justify-between"
+            className="border border-white/15 p-8 bg-[#350712] flex flex-col justify-center"
           >
             <div>
               <div className="flex items-center justify-between mb-6 pb-3 border-b border-white/15">
@@ -138,25 +138,6 @@ export function FounderSection() {
                 </div>
 
                 <div data-gsap="line" className="kintsugi-line w-full" />
-              </div>
-            </div>
-
-            <div className="mt-6 border border-white/15 bg-[#4a0b1a] p-6 flex items-center justify-between">
-              <div>
-                <div className="font-display text-2xl text-[#f6f2e7]">
-                  — Madhumitha Mahadeva
-                </div>
-                <div className="font-mono text-[10px] tracking-[0.18em] text-[#d4af37] mt-1">
-                  FOUNDER, MAGNETIC MEDIA GROUP
-                </div>
-              </div>
-              <div className="text-right hidden sm:block">
-                <div className="font-mono text-[9px] text-[#e8dfce]/70 tracking-widest">
-                  BENGALURU
-                </div>
-                <div className="annotation text-sm text-[#f6f2e7] mt-1">
-                  I started with a billboard.
-                </div>
               </div>
             </div>
           </div>

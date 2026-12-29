@@ -7,24 +7,40 @@ const FEATURED_DIVISIONS = [
     label: "Outdoor & DOOH",
     title: "Billboards, transit wraps & digital LED networks.",
     href: "/services",
+    image: encodeURI(
+      "/images/Billboard/WhatsApp Image 2026-12-28 at 7.35.53 PM.jpeg"
+    ),
+    alt: "Curved corner LED digital billboards above evening city traffic",
   },
   {
     code: "02",
     label: "Print & Newspaper",
     title: "Display ads & targeted residential inserts.",
     href: "/services",
+    image: encodeURI(
+      "/images/Billboard/WhatsApp Image 2026-12-28 at 7.38.06 PM.jpeg"
+    ),
+    alt: "Street-level display advertisement panel in a residential and retail district",
   },
   {
     code: "03",
     label: "Digital & Web",
     title: "Performance growth, SEO & project websites.",
     href: "/services",
+    image: encodeURI(
+      "/images/Billboard/WhatsApp Image 2026-12-28 at 7.39.23 PM.jpeg"
+    ),
+    alt: "Digital technology keynote displaying web and AI word cloud on a wide screen",
   },
   {
     code: "04",
     label: "Site Branding & Events",
     title: "On-ground fabrication, launches & live production.",
     href: "/services",
+    image: encodeURI(
+      "/images/Site branding/WhatsApp Image 2026-12-28 at 7.54.54 PM.jpeg"
+    ),
+    alt: "Large-format real estate site branding perimeter hoarding along an access road",
   },
 ];
 
@@ -172,18 +188,38 @@ export function HomeOverview() {
                   key={d.code}
                   href={d.href}
                   data-gsap-item
-                  className={`${span} wabi-card p-8 flex flex-col justify-between min-h-[210px] transition-all duration-200 ${
+                  className={`${span} group relative overflow-hidden wabi-card p-8 flex flex-col justify-between min-h-[220px] transition-all duration-200 ${
                     isDark
                       ? "bg-[#6b1022] text-[#f6f2e7] border-[#3f0916]"
                       : "bg-[#ffffff] text-[#4a0b17] hover:border-[#6b1022]"
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-6">
+                  {/* Low-opacity suitable background photo */}
+                  <img
+                    src={d.image}
+                    alt={d.alt}
+                    loading="lazy"
+                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out group-hover:scale-[1.04] pointer-events-none ${
+                      isDark
+                        ? "opacity-25 group-hover:opacity-35"
+                        : "opacity-[0.14] group-hover:opacity-[0.22]"
+                    }`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className={`absolute inset-0 pointer-events-none ${
+                      isDark
+                        ? "bg-gradient-to-t from-[#3f0916]/85 via-[#6b1022]/55 to-[#3f0916]/40"
+                        : "bg-gradient-to-t from-[#ffffff]/92 via-[#ffffff]/72 to-[#ffffff]/52"
+                    }`}
+                  />
+
+                  <div className="relative z-10 flex items-center justify-between mb-6">
                     <span
                       className={`font-mono text-xs px-2.5 py-0.5 border ${
                         isDark
-                          ? "border-[#d4af37]/60 text-[#d4af37]"
-                          : "border-[#dfd6c5] text-[#6b1022]"
+                          ? "border-[#d4af37]/60 text-[#d4af37] bg-[#3f0916]/60"
+                          : "border-[#dfd6c5] text-[#6b1022] bg-[#f6f2e7]/90"
                       }`}
                     >
                       {d.code}
@@ -196,7 +232,7 @@ export function HomeOverview() {
                       {d.label}
                     </span>
                   </div>
-                  <h3 className="font-display text-2xl md:text-3xl leading-tight">
+                  <h3 className="relative z-10 font-display text-2xl md:text-3xl leading-tight">
                     {d.title}
                   </h3>
                 </Link>
