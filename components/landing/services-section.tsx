@@ -12,6 +12,17 @@ export interface ServiceDivision {
   closing: string;
   services: string[];
   highlight?: string;
+  image?: {
+    src: string;
+    alt: string;
+    caption: string;
+    location: string;
+  };
+  gallery?: {
+    src: string;
+    alt: string;
+    label: string;
+  }[];
 }
 
 const DIVISIONS: ServiceDivision[] = [
@@ -24,6 +35,44 @@ const DIVISIONS: ServiceDivision[] = [
       "Outdoor advertising is more than putting up a billboard. It is about understanding movement, audience behaviour, visibility and location intelligence. We help brands identify the right spaces, locations and formats to maximise their outdoor presence.",
     closing:
       "From a single high-impact billboard to a multi-city outdoor campaign, we make your brand visible where it matters.",
+    image: {
+      src: encodeURI(
+        "/images/Billboard/WhatsApp Image 2026-12-28 at 7.35.53 PM.jpeg"
+      ),
+      alt: "Real nighttime city junction illuminated by curved wrap-around digital LED billboards above moving traffic",
+      caption: "Large-format urban DOOH & corner LED presence",
+      location: "CITY JUNCTION · OOH & DOOH",
+    },
+    gallery: [
+      {
+        src: encodeURI(
+          "/images/Billboard/WhatsApp Image 2026-12-28 at 7.35.53 PM.jpeg"
+        ),
+        alt: "Real nighttime city junction illuminated by curved wrap-around digital LED billboards above moving traffic",
+        label: "DOOH Billboards",
+      },
+      {
+        src: encodeURI(
+          "/images/Billboard/WhatsApp Image 2026-12-28 at 7.38.06 PM.jpeg"
+        ),
+        alt: "Real street-level digital display kiosk on a busy city footpath with pedestrians passing by",
+        label: "Street Kiosks",
+      },
+      {
+        src: encodeURI(
+          "/images/Bus branding/WhatsApp Image 2026-12-28 at 7.42.33 PM.jpeg"
+        ),
+        alt: "Real Bengaluru BMTC city bus wrapped in a full-side outdoor advertising campaign",
+        label: "BMTC Bus Wraps",
+      },
+      {
+        src: encodeURI(
+          "/images/Metro branding/WhatsApp Image 2026-12-28 at 7.52.14 PM.jpeg"
+        ),
+        alt: "Real metro train exterior wrapped with full-length brand advertising at an elevated station",
+        label: "Metro Branding",
+      },
+    ],
     services: [
       "Premium Billboards & Hoardings",
       "Digital Out-of-Home (DOOH) Advertising",
@@ -160,6 +209,7 @@ const DIVISIONS: ServiceDivision[] = [
 
 export function ServicesSection() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [vis, setVis] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
@@ -175,6 +225,16 @@ export function ServicesSection() {
   }, []);
 
   const active = DIVISIONS[activeIdx];
+  const activeGallery = active.gallery ?? [];
+  const featuredPhoto =
+    activeGallery[activePhotoIdx] ??
+    (active.image
+      ? {
+          src: active.image.src,
+          alt: active.image.alt,
+          label: active.image.location,
+        }
+      : null);
 
   return (
     <section
@@ -185,9 +245,8 @@ export function ServicesSection() {
       <div className="max-w-[1280px] mx-auto px-6 relative z-10">
         {/* Asymmetric Editorial Header */}
         <div
-          className={`grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-14 border-b border-[#c5b9a5] transition-all duration-[420ms] ease-out ${
-            vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          data-gsap="reveal"
+          className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-14 border-b border-[#c5b9a5]"
         >
           <div>
             <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-4 block">
@@ -208,10 +267,14 @@ export function ServicesSection() {
         </div>
 
         {/* Asymmetric 12-Column Zig-Zag Grid (Varied Card Sizes, 0px Sharp Corners) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-14">
+        <div
+          data-gsap="stagger"
+          className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-14"
+        >
           {DIVISIONS.map((div, idx) => {
             const isSelected = activeIdx === idx;
             const isCrimson = idx % 2 === 0;
+            const hasImage = Boolean(div.image);
             const spanClass =
               idx === 0 || idx === 3 || idx === 4
                 ? "md:col-span-7"
@@ -221,9 +284,12 @@ export function ServicesSection() {
               <button
                 key={div.code}
                 type="button"
-                onClick={() => setActiveIdx(idx)}
-                style={{ transitionDelay: `${idx * 80}ms` }}
-                className={`${spanClass} text-left wabi-card p-8 flex flex-col justify-between min-h-[260px] transition-all duration-[420ms] ease-out group cursor-pointer ${
+                data-gsap-item
+                onClick={() => {
+                  setActiveIdx(idx);
+                  setActivePhotoIdx(0);
+                }}
+                className={`${spanClass} relative overflow-hidden text-left wabi-card p-8 flex flex-col justify-between min-h-[260px] transition-all duration-200 group cursor-pointer ${
                   isCrimson
                     ? "bg-[#6b1022] text-[#f6f2e7] border-[#3f0916]"
                     : "bg-[#ffffff] text-[#4a0b17] border-[#dfd6c5]"
@@ -231,13 +297,28 @@ export function ServicesSection() {
                   isSelected
                     ? "ring-2 ring-[#d4af37] ring-offset-2 ring-offset-[#e8dfce]"
                     : "hover:-translate-y-0.5"
-                } ${vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+                }`}
               >
-                <div className="flex justify-between items-start w-full mb-6">
+                {hasImage && div.image && (
+                  <>
+                    <img
+                      src={div.image.src}
+                      alt={div.image.alt}
+                      loading="eager"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#3f0916]/94 via-[#4a0b17]/72 to-[#3f0916]/52"
+                    />
+                  </>
+                )}
+
+                <div className="relative z-10 flex justify-between items-start w-full mb-6">
                   <span
                     className={`font-mono text-xs px-3 py-1 border ${
                       isCrimson
-                        ? "border-[#d4af37]/60 text-[#d4af37]"
+                        ? "border-[#d4af37]/70 text-[#d4af37] bg-[#3f0916]/75"
                         : "border-[#dfd6c5] text-[#6b1022] bg-[#f6f2e7]"
                     }`}
                   >
@@ -245,14 +326,14 @@ export function ServicesSection() {
                   </span>
                   <span
                     className={`font-mono text-[11px] ${
-                      isCrimson ? "text-[#e8dfce]/80" : "text-[#7a6265]"
+                      isCrimson ? "text-[#e8dfce]/90" : "text-[#7a6265]"
                     }`}
                   >
                     {String(div.services.length).padStart(2, "0")} SERVICES
                   </span>
                 </div>
 
-                <div>
+                <div className="relative z-10">
                   <div
                     className={`font-mono text-[10px] tracking-[0.2em] uppercase mb-2 ${
                       isCrimson ? "text-[#d8a39d]" : "text-[#6b1022]"
@@ -269,14 +350,14 @@ export function ServicesSection() {
                   </h3>
                   <p
                     className={`text-sm leading-[1.6] line-clamp-2 max-w-[72ch] ${
-                      isCrimson ? "text-[#e8dfce]/85" : "text-[#5a4245]"
+                      isCrimson ? "text-[#f6f2e7]/85" : "text-[#5a4245]"
                     }`}
                   >
                     {div.intro}
                   </p>
                 </div>
 
-                <div className="w-full pt-5 mt-5 border-t border-current/15 flex items-center justify-between font-mono text-[11px] tracking-wider">
+                <div className="relative z-10 w-full pt-5 mt-5 border-t border-current/20 flex items-center justify-between font-mono text-[11px] tracking-wider">
                   <span className={isCrimson ? "text-[#d4af37]" : "text-[#6b1022]"}>
                     {isSelected ? "SELECTED DIVISION" : "VIEW CAPABILITIES"}
                   </span>
@@ -288,10 +369,11 @@ export function ServicesSection() {
         </div>
 
         {/* Interactive Division Detail Spotlight Card — 0px sharp corners */}
-        <div
-          key={active.code}
-          className="wabi-card bg-[#ffffff] p-8 lg:p-12 wabi-enter"
-        >
+        <div data-gsap="scale-reveal">
+          <div
+            key={active.code}
+            className="wabi-card bg-[#ffffff] p-8 lg:p-12 wabi-enter"
+          >
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-5 border-b border-[#dfd6c5]">
             <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022]">
               {active.code}. {active.title}
@@ -303,13 +385,96 @@ export function ServicesSection() {
             )}
           </div>
 
-          <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#4a0b17] leading-[1.06] mb-4">
-            {active.headline}
-          </h3>
+          {featuredPhoto ? (
+            <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-10 items-start mb-10">
+              <div>
+                <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#4a0b17] leading-[1.06] mb-5">
+                  {active.headline}
+                </h3>
 
-          <p className="text-base text-[#5a4245] leading-[1.6] max-w-[72ch] mb-8">
-            {active.intro}
-          </p>
+                <p className="text-base md:text-lg text-[#5a4245] leading-[1.65] max-w-[65ch] mb-6">
+                  {active.intro}
+                </p>
+
+                {active.image && (
+                  <div className="border-l-2 border-[#d4af37] pl-4 py-1">
+                    <div className="font-mono text-[10px] tracking-[0.18em] text-[#6b1022] uppercase">
+                      {active.image.location}
+                    </div>
+                    <p className="annotation text-base text-[#5a4245] mt-0.5">
+                      {active.image.caption}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <div className="border border-[#dfd6c5] bg-[#3f0916] overflow-hidden">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <img
+                      key={featuredPhoto.src}
+                      src={featuredPhoto.src}
+                      alt={featuredPhoto.alt}
+                      className="w-full h-full object-cover wabi-enter"
+                    />
+                    <span className="absolute top-3 left-3 font-mono text-[9px] tracking-[0.18em] uppercase bg-[#3f0916]/88 text-[#d4af37] border border-[#d4af37]/50 px-2.5 py-1">
+                      {featuredPhoto.label}
+                    </span>
+                  </div>
+                </div>
+
+                {activeGallery.length > 1 && (
+                  <div className="grid grid-cols-4 gap-2 mt-2.5">
+                    {activeGallery.map((photo, pIdx) => {
+                      const isCurrent = pIdx === activePhotoIdx;
+                      return (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() => setActivePhotoIdx(pIdx)}
+                          className={`group text-left border overflow-hidden cursor-pointer transition-all ${
+                            isCurrent
+                              ? "border-[#d4af37] ring-1 ring-[#d4af37]"
+                              : "border-[#dfd6c5] hover:border-[#6b1022]"
+                          }`}
+                        >
+                          <div className="aspect-[16/10] w-full overflow-hidden bg-[#e8dfce]">
+                            <img
+                              src={photo.src}
+                              alt={photo.alt}
+                              loading="lazy"
+                              className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+                                isCurrent ? "opacity-100" : "opacity-75 group-hover:opacity-100"
+                              }`}
+                            />
+                          </div>
+                          <div
+                            className={`px-2 py-1.5 font-mono text-[8px] sm:text-[9px] tracking-wider uppercase truncate ${
+                              isCurrent
+                                ? "bg-[#6b1022] text-[#f6f2e7]"
+                                : "bg-[#f6f2e7] text-[#4a0b17]"
+                            }`}
+                          >
+                            {photo.label}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          ) : (
+            <>
+              <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#4a0b17] leading-[1.06] mb-4">
+                {active.headline}
+              </h3>
+
+              <p className="text-base text-[#5a4245] leading-[1.6] max-w-[72ch] mb-8">
+                {active.intro}
+              </p>
+            </>
+          )}
 
           <div className="mb-8">
             <div className="font-mono text-[10px] tracking-[0.2em] text-[#6b1022] mb-4">
@@ -343,6 +508,7 @@ export function ServicesSection() {
             >
               Enquire {active.shortTitle} →
             </Link>
+          </div>
           </div>
         </div>
       </div>

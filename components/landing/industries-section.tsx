@@ -121,9 +121,8 @@ export function IndustriesSection() {
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Asymmetric Header */}
         <div
-          className={`grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-12 border-b border-[#dfd6c5] transition-all duration-[420ms] ease-out ${
-            vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          data-gsap="reveal"
+          className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-12 border-b border-[#dfd6c5]"
         >
           <div>
             <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-4 block">
@@ -145,11 +144,10 @@ export function IndustriesSection() {
 
         {/* Featured Spotlight: Real Estate & Infrastructure — Sharp 0px Crimson */}
         <div
-          className={`wabi-card bg-[#6b1022] border-[#3f0916] p-8 lg:p-12 relative overflow-hidden mb-8 transition-all duration-[420ms] ease-out ${
-            vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          data-gsap="scale-reveal"
+          className="wabi-card bg-[#6b1022] border-[#3f0916] p-8 lg:p-12 relative overflow-hidden mb-8"
         >
-          <div className="kintsugi-line w-full mb-8 opacity-75" />
+          <div data-gsap="line" className="kintsugi-line w-full mb-8 opacity-75" />
           <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-center">
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-5">
@@ -215,7 +213,10 @@ export function IndustriesSection() {
         </div>
 
         {/* Remaining 5 Industries + Events — Asymmetric 12-Col Zig-Zag Grid (No 3-col equal width) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div
+          data-gsap="stagger"
+          className="grid grid-cols-1 md:grid-cols-12 gap-6"
+        >
           {otherIndustries.map((ind, i) => {
             const isHov = hovered === ind.id;
             const spanClass =
@@ -223,14 +224,12 @@ export function IndustriesSection() {
             return (
               <div
                 key={ind.id}
+                data-gsap-item
                 onMouseEnter={() => setHovered(ind.id)}
                 onMouseLeave={() => setHovered(null)}
-                className={`${spanClass} wabi-card p-8 flex flex-col justify-between bg-[#ffffff] transition-all duration-[420ms] ease-out ${
+                className={`${spanClass} wabi-card p-8 flex flex-col justify-between bg-[#ffffff] ${
                   isHov ? "border-[#6b1022]" : "border-[#dfd6c5]"
-                } ${
-                  vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                 }`}
-                style={{ transitionDelay: `${i * 80}ms` }}
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
@@ -273,10 +272,8 @@ export function IndustriesSection() {
 
           {/* Dedicated Events Vertical Card (col-span-5 paired with col-span-7) */}
           <div
-            className={`md:col-span-5 wabi-card p-8 bg-[#3f0916] border-[#3f0916] flex flex-col justify-between transition-all duration-[420ms] ease-out ${
-              vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-            style={{ transitionDelay: "400ms" }}
+            data-gsap-item
+            className="md:col-span-5 wabi-card p-8 bg-[#3f0916] border-[#3f0916] flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-5">

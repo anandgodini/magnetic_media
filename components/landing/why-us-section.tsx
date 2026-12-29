@@ -66,9 +66,8 @@ export function WhyUsSection() {
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Asymmetric Header */}
         <div
-          className={`grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-end pb-10 mb-12 border-b border-[#c5b9a5] transition-all duration-[420ms] ease-out ${
-            vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          data-gsap="reveal"
+          className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-end pb-10 mb-12 border-b border-[#c5b9a5]"
         >
           <div>
             <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-4 block">
@@ -96,17 +95,18 @@ export function WhyUsSection() {
         </div>
 
         {/* Asymmetric 12-Col Zig-Zag Pillars Grid (No 3-col equal width) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
+        <div
+          data-gsap="stagger"
+          className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12"
+        >
           {PILLARS.map((p, i) => {
             const spanClass =
               i === 0 || i === 3 || i === 4 ? "md:col-span-7" : "md:col-span-5";
             return (
               <div
                 key={p.id}
-                className={`${spanClass} wabi-card p-8 bg-[#ffffff] transition-all duration-[420ms] ease-out group hover:border-[#6b1022] ${
-                  vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                }`}
-                style={{ transitionDelay: `${i * 80}ms` }}
+                data-gsap-item
+                className={`${spanClass} wabi-card p-8 bg-[#ffffff] group hover:border-[#6b1022]`}
               >
                 <div className="flex items-center justify-between mb-5">
                   <span className="font-mono text-xs text-[#6b1022] border border-[#d4af37] px-2.5 py-0.5">
@@ -130,7 +130,10 @@ export function WhyUsSection() {
         </div>
 
         {/* Commitment Banner */}
-        <div className="wabi-card bg-[#ffffff] px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div
+          data-gsap="reveal"
+          className="wabi-card bg-[#ffffff] px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
           <p className="font-display text-2xl sm:text-3xl text-[#4a0b17] text-center sm:text-left">
             Our commitment is simple:{" "}
             <span className="font-display-italic text-[#6b1022]">

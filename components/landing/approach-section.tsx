@@ -95,9 +95,8 @@ export function ApproachSection() {
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Asymmetric Header */}
         <div
-          className={`grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-12 border-b border-[#dfd6c5] transition-all duration-[420ms] ease-out ${
-            vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          data-gsap="reveal"
+          className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-12 border-b border-[#dfd6c5]"
         >
           <div>
             <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-4 block">
@@ -118,7 +117,7 @@ export function ApproachSection() {
         </div>
 
         {/* Sharp 0px Step Selector + Asymmetric Detail Card */}
-        <div>
+        <div data-gsap="reveal">
           <div className="flex flex-wrap gap-2 mb-8">
             {STEPS.map((s, i) => {
               const isAct = active === i;

@@ -66,9 +66,8 @@ export function ReachSection() {
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Asymmetric Header */}
         <div
-          className={`grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-12 border-b border-[#c5b9a5] transition-all duration-[420ms] ease-out ${
-            vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          data-gsap="reveal"
+          className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-12 border-b border-[#c5b9a5]"
         >
           <div>
             <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-4 block">
@@ -89,9 +88,9 @@ export function ReachSection() {
         </div>
 
         {/* Sharp 0px Network Matrix */}
-        <div className="wabi-card overflow-hidden bg-[#ffffff]">
+        <div data-gsap="reveal" className="wabi-card overflow-hidden bg-[#ffffff]">
           <div className="overflow-x-auto">
-            <div className="min-w-[680px]">
+            <div data-gsap="stagger" className="min-w-[680px]">
               <div className="grid grid-cols-[180px_180px_1fr_180px_140px] border-b border-[#dfd6c5] bg-[#f6f2e7] px-8 py-4">
                 {[
                   "MARKET",
@@ -112,13 +111,11 @@ export function ReachSection() {
               {CORRIDORS.map((c, i) => (
                 <div
                   key={c.zone}
+                  data-gsap-item
                   onClick={() => setActive(i)}
-                  className={`cursor-pointer grid grid-cols-[180px_180px_1fr_180px_140px] px-8 py-5 border-b border-[#dfd6c5] last:border-b-0 transition-all duration-200 ${
+                  className={`cursor-pointer grid grid-cols-[180px_180px_1fr_180px_140px] px-8 py-5 border-b border-[#dfd6c5] last:border-b-0 transition-colors duration-200 ${
                     active === i ? "bg-[#6b1022]" : "hover:bg-[#f6f2e7]"
-                  } ${
-                    vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                   }`}
-                  style={{ transitionDelay: `${i * 80}ms` }}
                 >
                   <div className="flex items-center gap-3">
                     <span

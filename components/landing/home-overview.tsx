@@ -66,7 +66,7 @@ export function HomeOverview() {
       <section className="py-16 md:py-24 bg-[#f6f2e7] crackle-surface border-b border-[#dfd6c5]">
         <div className="max-w-[1280px] mx-auto px-6">
           <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-start">
-            <div>
+            <div data-gsap="reveal">
               <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-3 block">
                 01 / One Integrated Partner
               </span>
@@ -99,8 +99,8 @@ export function HomeOverview() {
               </div>
             </div>
 
-            <div className="wabi-card bg-[#ffffff] p-8">
-              <div className="kintsugi-line w-24 mb-5" />
+            <div data-gsap="reveal" className="wabi-card bg-[#ffffff] p-8">
+              <div data-gsap="line" className="kintsugi-line w-24 mb-5" />
               <div className="font-mono text-[10px] tracking-[0.2em] text-[#6b1022] uppercase mb-3">
                 CORE SECTORS WE SERVE
               </div>
@@ -135,7 +135,10 @@ export function HomeOverview() {
       {/* 2. Asymmetric Services Snapshot */}
       <section className="py-16 md:py-24 bg-[#e8dfce] crackle-surface border-b border-[#c5b9a5]">
         <div className="max-w-[1280px] mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-[#c5b9a5]">
+          <div
+            data-gsap="reveal"
+            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-[#c5b9a5]"
+          >
             <div>
               <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-3 block">
                 02 / Capabilities
@@ -156,7 +159,10 @@ export function HomeOverview() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div
+            data-gsap="stagger"
+            className="grid grid-cols-1 md:grid-cols-12 gap-6"
+          >
             {FEATURED_DIVISIONS.map((d, idx) => {
               const span =
                 idx === 0 || idx === 3 ? "md:col-span-7" : "md:col-span-5";
@@ -165,6 +171,7 @@ export function HomeOverview() {
                 <Link
                   key={d.code}
                   href={d.href}
+                  data-gsap-item
                   className={`${span} wabi-card p-8 flex flex-col justify-between min-h-[210px] transition-all duration-200 ${
                     isDark
                       ? "bg-[#6b1022] text-[#f6f2e7] border-[#3f0916]"
@@ -202,7 +209,10 @@ export function HomeOverview() {
       {/* 3. Founder Quote & Featured Gallery Strip */}
       <section className="py-16 md:py-24 bg-[#3f0916] crackle-surface">
         <div className="max-w-[1280px] mx-auto px-6">
-          <div className="border-l-2 border-[#d4af37] pl-6 py-2 mb-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div
+            data-gsap="reveal"
+            className="border-l-2 border-[#d4af37] pl-6 py-2 mb-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          >
             <div>
               <span className="font-mono text-[10px] tracking-[0.2em] text-[#d4af37] uppercase block mb-2">
                 FOUNDER&apos;S NOTE · MADHUMITHA MAHADEVA
@@ -223,7 +233,10 @@ export function HomeOverview() {
             </Link>
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div
+            data-gsap="reveal"
+            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"
+          >
             <div>
               <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#d4af37] mb-2 block">
                 03 / Live Execution Gallery
@@ -244,7 +257,10 @@ export function HomeOverview() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <div
+            data-gsap="stagger"
+            className="grid grid-cols-1 md:grid-cols-12 gap-5"
+          >
             {FEATURED_PHOTOS.map((photo, idx) => {
               const span =
                 idx === 0 || idx === 3 ? "md:col-span-7" : "md:col-span-5";
@@ -252,6 +268,7 @@ export function HomeOverview() {
                 <Link
                   key={photo.title}
                   href="/work"
+                  data-gsap-item
                   className={`${span} group border border-white/15 bg-[#350712] overflow-hidden hover:border-[#d4af37] transition-colors`}
                 >
                   <div className="h-56 sm:h-64 w-full overflow-hidden bg-[#4a0b1a]">

@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
+import { GsapScrollAnimations } from "@/components/gsap-scroll-animations";
 import "./globals.css";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -50,6 +51,7 @@ export default function RootLayout({
       <body
         className={`${cormorantGaramond.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
+        <GsapScrollAnimations />
         {children}
       </body>
     </html>

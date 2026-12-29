@@ -44,9 +44,8 @@ export function WhoWeAreSection() {
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Asymmetric Header */}
         <div
-          className={`grid lg:grid-cols-[1.25fr_0.75fr] gap-8 items-end pb-10 mb-12 border-b border-[#dfd6c5] transition-all duration-[420ms] ease-out ${
-            vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          data-gsap="reveal"
+          className="grid lg:grid-cols-[1.25fr_0.75fr] gap-8 items-end pb-10 mb-12 border-b border-[#dfd6c5]"
         >
           <div>
             <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-4 block">
@@ -70,12 +69,11 @@ export function WhoWeAreSection() {
         <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-stretch">
           {/* Left Narrative Card — Sharp 0px corners */}
           <div
-            className={`wabi-card bg-[#ffffff] p-8 lg:p-12 flex flex-col justify-between relative transition-all duration-[420ms] ease-out ${
-              vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            data-gsap="reveal"
+            className="wabi-card bg-[#ffffff] p-8 lg:p-12 flex flex-col justify-between relative"
           >
             {/* Delicate Kintsugi corner seam */}
-            <div className="kintsugi-line w-28 mb-6" />
+            <div data-gsap="line" className="kintsugi-line w-28 mb-6" />
 
             <div className="space-y-5 text-base md:text-lg text-[#4d383b] leading-[1.6] max-w-[72ch]">
               <p className="text-xl md:text-2xl text-[#4a0b17] font-medium leading-[1.45]">
@@ -131,9 +129,8 @@ export function WhoWeAreSection() {
 
           {/* Right Integrated Advantage Card */}
           <div
-            className={`wabi-card bg-[#ffffff] p-8 flex flex-col justify-between transition-all duration-[420ms] ease-out delay-75 ${
-              vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            data-gsap="reveal"
+            className="wabi-card bg-[#ffffff] p-8 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#dfd6c5]">

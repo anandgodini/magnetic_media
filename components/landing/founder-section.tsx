@@ -26,9 +26,11 @@ export function FounderSection() {
       {/* Organic Kintsugi hairline seam across background */}
       <svg
         aria-hidden="true"
+        data-gsap="parallax"
+        data-gsap-speed="16"
         viewBox="0 0 1200 700"
         fill="none"
-        className="absolute inset-0 w-full h-full pointer-events-none opacity-30"
+        className="absolute inset-0 w-full h-full pointer-events-none opacity-30 will-change-transform"
         preserveAspectRatio="none"
       >
         <path
@@ -41,9 +43,8 @@ export function FounderSection() {
       <div className="max-w-[1280px] mx-auto px-6 relative z-10">
         {/* Asymmetric Header */}
         <div
-          className={`grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-12 border-b border-white/15 transition-all duration-[420ms] ease-out ${
-            vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          data-gsap="reveal"
+          className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-12 border-b border-white/15"
         >
           <div>
             <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#d4af37] mb-4 block">
@@ -63,9 +64,8 @@ export function FounderSection() {
 
         {/* Highlighted Pull-Quote Banner — Sharp 0px corners */}
         <div
-          className={`border border-white/15 border-l-2 border-l-[#d4af37] py-10 px-8 lg:px-12 bg-[#4a0b1a] relative overflow-hidden mb-10 transition-all duration-[420ms] ease-out ${
-            vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          data-gsap="reveal"
+          className="border border-white/15 border-l-2 border-l-[#d4af37] py-10 px-8 lg:px-12 bg-[#4a0b1a] relative overflow-hidden mb-10"
         >
           <span className="font-mono text-[10px] tracking-[0.22em] text-[#d4af37] block mb-3">
             YOUR DREAM. STANDING TALL.
@@ -83,9 +83,8 @@ export function FounderSection() {
         <div className="grid lg:grid-cols-[0.88fr_1.12fr] gap-8 items-stretch">
           {/* Left — Sharp 0px Architectural Billboard Monument */}
           <div
-            className={`border border-white/15 p-8 bg-[#350712] flex flex-col justify-between transition-all duration-[420ms] ease-out ${
-              vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            data-gsap="scale-reveal"
+            className="border border-white/15 p-8 bg-[#350712] flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-6 pb-3 border-b border-white/15">
@@ -138,7 +137,7 @@ export function FounderSection() {
                   <div className="w-3 h-16 bg-[#4a0b17] border-x border-[#d4af37]/40" />
                 </div>
 
-                <div className="kintsugi-line w-full" />
+                <div data-gsap="line" className="kintsugi-line w-full" />
               </div>
             </div>
 
@@ -164,9 +163,8 @@ export function FounderSection() {
 
           {/* Right — Full Founder Story Card */}
           <div
-            className={`border border-white/15 p-8 lg:p-12 space-y-5 bg-[#4a0b1a]/45 transition-all duration-[420ms] ease-out delay-75 ${
-              vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            data-gsap="reveal"
+            className="border border-white/15 p-8 lg:p-12 space-y-5 bg-[#4a0b1a]/45"
           >
             <p className="font-mono text-xs tracking-[0.16em] text-[#d4af37] uppercase">
               Your Dream. Standing Tall.

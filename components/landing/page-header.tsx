@@ -18,9 +18,11 @@ export function PageHeader({
     <section className="pt-32 pb-14 md:pt-36 md:pb-16 bg-[#6b1022] crackle-surface relative overflow-hidden border-b border-[#3f0916]">
       <svg
         aria-hidden="true"
+        data-gsap="parallax"
+        data-gsap-speed="18"
         viewBox="0 0 1200 320"
         fill="none"
-        className="absolute inset-0 w-full h-full pointer-events-none opacity-35"
+        className="absolute inset-0 w-full h-full pointer-events-none opacity-35 will-change-transform"
         preserveAspectRatio="none"
       >
         <path

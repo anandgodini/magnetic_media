@@ -307,9 +307,8 @@ export function WorkSection() {
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Asymmetric Header */}
         <div
-          className={`grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-10 border-b border-[#dfd6c5] transition-all duration-[420ms] ease-out ${
-            vis ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          data-gsap="reveal"
+          className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-10 border-b border-[#dfd6c5]"
         >
           <div>
             <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-4 block">
@@ -351,17 +350,18 @@ export function WorkSection() {
         </div>
 
         {/* Showcase Asymmetric 12-Col Zig-Zag Grid (No 3-col equal width) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-16">
+        <div
+          data-gsap="stagger"
+          className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-16"
+        >
           {visibleItems.map((item, idx) => {
             const spanClass =
               idx % 4 === 0 || idx % 4 === 3 ? "md:col-span-7" : "md:col-span-5";
             return (
               <article
                 key={item.id}
+                data-gsap-item
                 className={`${spanClass} wabi-card bg-[#ffffff] overflow-hidden group flex flex-col justify-between hover:border-[#6b1022]`}
-                style={{
-                  animation: `wabi-enter 420ms ease-out ${idx * 80}ms both`,
-                }}
               >
                 <div>
                   <div className="h-40 border-b border-[#dfd6c5] relative overflow-hidden bg-[#e8dfce] p-6 flex flex-col justify-between">
@@ -417,7 +417,10 @@ export function WorkSection() {
 
         {/* Event & Production Photo Gallery — Asymmetric 12-Col Masonry */}
         <div className="py-12 border-t border-[#dfd6c5]">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div
+            data-gsap="reveal"
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10"
+          >
             <div>
               <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-3 block">
                 Live Execution Gallery // Real Projects
@@ -454,7 +457,10 @@ export function WorkSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <div
+            data-gsap="stagger"
+            className="grid grid-cols-1 md:grid-cols-12 gap-5"
+          >
             {visiblePhotos.map((photo, idx) => {
               const spanClass =
                 idx % 4 === 0 || idx % 4 === 3
@@ -464,6 +470,7 @@ export function WorkSection() {
                 <button
                   key={photo.id}
                   type="button"
+                  data-gsap-item
                   onClick={() => setLightboxIdx(idx)}
                   className={`${spanClass} group text-left wabi-card bg-[#ffffff] overflow-hidden hover:border-[#6b1022]`}
                 >

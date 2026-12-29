@@ -41,8 +41,11 @@ export function FooterSection() {
     <footer className="py-16 md:py-20 border-t border-[#dfd6c5] bg-[#f6f2e7] crackle-surface relative overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-6 relative z-10">
         {/* Asymmetric Top Row — Brand + Links */}
-        <div className="pb-14 border-b border-[#dfd6c5] grid lg:grid-cols-[1.3fr_0.85fr_0.85fr] gap-10">
-          <div>
+        <div
+          data-gsap="stagger"
+          className="pb-14 border-b border-[#dfd6c5] grid lg:grid-cols-[1.3fr_0.85fr_0.85fr] gap-10"
+        >
+          <div data-gsap-item>
             <Link href="/" className="inline-block mb-5 group">
               <img
                 src="/logo.png"
@@ -67,7 +70,7 @@ export function FooterSection() {
             </div>
           </div>
 
-          <div>
+          <div data-gsap-item>
             <h3 className="font-mono text-[10px] tracking-[0.2em] text-[#6b1022] uppercase mb-5">
               Quick Links
             </h3>
@@ -86,7 +89,7 @@ export function FooterSection() {
             </ul>
           </div>
 
-          <div>
+          <div data-gsap-item>
             <h3 className="font-mono text-[10px] tracking-[0.2em] text-[#6b1022] uppercase mb-5">
               Our Services
             </h3>
@@ -106,12 +109,15 @@ export function FooterSection() {
           </div>
         </div>
 
-        <div className="kintsugi-line w-full" />
+        <div data-gsap="line" className="kintsugi-line w-full" />
 
         {/* Subtle Watermark + Right Metadata */}
         <div className="pt-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
           <div className="w-full md:w-auto overflow-hidden">
-            <h2 className="font-display text-[11vw] md:text-[7vw] leading-[0.84] tracking-tight text-[#4a0b17]/[0.08] font-bold select-none pointer-events-none">
+            <h2
+              data-gsap="watermark"
+              className="font-display text-[11vw] md:text-[7vw] leading-[0.84] tracking-tight text-[#4a0b17]/[0.08] font-bold select-none pointer-events-none will-change-transform"
+            >
               MAGNETIC MEDIA.
             </h2>
           </div>

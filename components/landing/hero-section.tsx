@@ -1,35 +1,133 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Compass, Layers } from "lucide-react";
-import { MagneticFieldCanvas } from "./magnetic-field-canvas";
+import useEmblaCarousel from "embla-carousel-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  Layers,
+  Pause,
+  Play,
+} from "lucide-react";
 
-const CHANNELS = [
-  "Outdoor & DOOH",
-  "Print & Newspaper",
-  "Digital Growth",
-  "Web Platforms",
-  "Site Branding",
-  "Corporate Events",
+const AUTOPLAY_INTERVAL_MS = 4500;
+
+interface HeroSlide {
+  id: string;
+  channel: string;
+  caption: string;
+  location: string;
+  src: string;
+  alt: string;
+}
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "01",
+    channel: "Outdoor & DOOH",
+    caption: "Corner LED & Large-Format City Billboards",
+    location: "Urban Arterial Junctions",
+    src: encodeURI(
+      "/images/Billboard/WhatsApp Image 2026-12-28 at 7.35.53 PM.jpeg"
+    ),
+    alt: "Real nighttime city junction featuring wrap-around curved digital LED billboards above busy street traffic",
+  },
+  {
+    id: "02",
+    channel: "BMTC Bus Branding",
+    caption: "Full-Wrap City Fleet & Commuter Visibility",
+    location: "Bengaluru Transit Corridors",
+    src: encodeURI(
+      "/images/Bus branding/WhatsApp Image 2026-12-28 at 7.42.33 PM.jpeg"
+    ),
+    alt: "Real Bengaluru BMTC city bus wrapped edge-to-edge with vibrant outdoor brand campaign graphics",
+  },
+  {
+    id: "03",
+    channel: "Metro Transit Media",
+    caption: "High-Frequency Branded Metro Train Wraps",
+    location: "Metropolitan Rail Networks",
+    src: encodeURI(
+      "/images/Metro branding/WhatsApp Image 2026-12-28 at 7.52.14 PM.jpeg"
+    ),
+    alt: "Full exterior brand wrap across metro train coaches parked at an elevated city station",
+  },
+  {
+    id: "04",
+    channel: "Site Branding",
+    caption: "Real Estate Perimeter Hoardings & On-Ground Identity",
+    location: "Project Approach & Access Roads",
+    src: encodeURI(
+      "/images/Site branding/WhatsApp Image 2026-12-28 at 7.54.54 PM.jpeg"
+    ),
+    alt: "Large-format real estate site branding perimeter hoarding installed along a residential tower construction corridor",
+  },
+  {
+    id: "05",
+    channel: "Corporate Events",
+    caption: "Grand Stage Design, Panoramic LED & Live Production",
+    location: "Pan-India Summits & Launches",
+    src: encodeURI(
+      "/images/Government event _ Gadag  Habba _/WhatsApp Image 2026-12-22 at 11.13.33 AM (2).jpeg"
+    ),
+    alt: "Grand inauguration stage with panoramic LED backdrop and truss lighting at Gadag Habba",
+  },
 ];
 
 export function HeroSection() {
-  const [channelIdx, setChannelIdx] = useState(0);
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" });
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [visible, setVisible] = useState(false);
   const [time, setTime] = useState("");
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
     setVisible(true);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) =>
+      setPrefersReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setActiveIdx(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
   useEffect(() => {
-    const id = setInterval(
-      () => setChannelIdx((v) => (v + 1) % CHANNELS.length),
-      2400
-    );
+    if (!emblaApi) return;
+    onSelect();
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
+    };
+  }, [emblaApi, onSelect]);
+
+  const autoplayActive = !isPaused && !isHovered && !prefersReducedMotion;
+
+  useEffect(() => {
+    if (!emblaApi || !autoplayActive) return;
+    const id = setInterval(() => {
+      emblaApi.scrollNext();
+    }, AUTOPLAY_INTERVAL_MS);
     return () => clearInterval(id);
-  }, []);
+  }, [emblaApi, autoplayActive]);
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+  const scrollTo = useCallback(
+    (index: number) => emblaApi?.scrollTo(index),
+    [emblaApi]
+  );
 
   useEffect(() => {
     const tick = () =>
@@ -46,11 +144,39 @@ export function HeroSection() {
     return () => clearInterval(id);
   }, []);
 
+  const activeSlide = HERO_SLIDES[activeIdx] ?? HERO_SLIDES[0];
+
   return (
-    <section className="relative min-h-[100dvh] flex items-center overflow-hidden pt-28 pb-20 bg-[#6b1022] crackle-surface">
-      {/* Subtle particle field on the right */}
-      <div className="absolute inset-y-0 right-0 w-full lg:w-[55%] pointer-events-none z-0 opacity-55">
-        <MagneticFieldCanvas className="w-full h-full" />
+    <section
+      data-gsap="hero"
+      className="relative min-h-[100dvh] flex items-center overflow-hidden pt-28 pb-20 bg-[#3f0916]"
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") scrollPrev();
+        if (e.key === "ArrowRight") scrollNext();
+      }}
+    >
+      {/* Synced Ambient Full-Bleed Real Image Crossfade Background */}
+      <div
+        data-gsap="hero-bg"
+        className="absolute inset-0 z-0 pointer-events-none will-change-transform"
+      >
+        {HERO_SLIDES.map((slide, idx) => (
+          <img
+            key={slide.id}
+            src={slide.src}
+            alt=""
+            aria-hidden="true"
+            loading={idx === 0 ? "eager" : "lazy"}
+            className={`absolute inset-0 w-full h-full object-cover transition-all duration-[900ms] ease-out ${
+              idx === activeIdx
+                ? "opacity-45 scale-105"
+                : "opacity-0 scale-100"
+            }`}
+          />
+        ))}
+        {/* Deep crimson/oxblood editorial scrim ensuring high contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#3f0916]/95 via-[#6b1022]/85 to-[#3f0916]/72" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#3f0916]/90 via-transparent to-[#3f0916]/60" />
       </div>
 
       {/* Organic Gold Kintsugi Seam Across Background */}
@@ -58,7 +184,7 @@ export function HeroSection() {
         aria-hidden="true"
         viewBox="0 0 1200 700"
         fill="none"
-        className="absolute inset-0 w-full h-full pointer-events-none z-[1] opacity-40"
+        className="absolute inset-0 w-full h-full pointer-events-none z-[1] opacity-35"
         preserveAspectRatio="none"
       >
         <path
@@ -76,9 +202,9 @@ export function HeroSection() {
 
       {/* Asymmetric Container (1280px max-width, 1.5rem side padding) */}
       <div className="max-w-[1280px] mx-auto px-6 w-full relative z-10">
-        <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-12 lg:gap-16 items-end">
+        <div className="grid lg:grid-cols-[1.12fr_0.88fr] gap-12 lg:gap-14 items-center">
           {/* LEFT — Asymmetric Editorial Typography */}
-          <div>
+          <div data-gsap="hero-content" className="will-change-transform">
             <div
               className={`transition-all duration-[420ms] ease-out ${
                 visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -94,7 +220,7 @@ export function HeroSection() {
                 </span>
               </div>
 
-              <h1 className="font-display text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.98] tracking-[-0.025em] text-[#f6f2e7] mb-6">
+              <h1 className="font-display text-[clamp(2.75rem,5.6vw,5rem)] leading-[0.98] tracking-[-0.025em] text-[#f6f2e7] mb-6">
                 We Make Brands <br />
                 <span className="font-display-italic text-[#d8a39d]">
                   Impossible to Miss.
@@ -107,12 +233,12 @@ export function HeroSection() {
                 visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
             >
-              <p className="text-lg md:text-xl text-[#f6f2e7]/90 max-w-[72ch] leading-[1.6] mb-4">
+              <p className="text-lg md:text-xl text-[#f6f2e7]/92 max-w-[68ch] leading-[1.6] mb-4">
                 We bring brands closer to people through powerful advertising,
                 strategic media planning, impactful branding and unforgettable
                 brand experiences.
               </p>
-              <p className="text-base text-[#e8dfce]/80 max-w-[72ch] leading-[1.6] mb-8">
+              <p className="text-base text-[#e8dfce]/85 max-w-[68ch] leading-[1.6] mb-8">
                 From high-visibility billboards and outdoor campaigns to digital
                 platforms, corporate events and complete on-ground branding, we
                 create opportunities for brands to be seen, experienced and
@@ -146,75 +272,186 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* RIGHT — Asymmetric Ceramic/Kintsugi Vessel Plaque */}
+          {/* RIGHT — Editorial Real-Image Auto-Play Swiper Plaque */}
           <div
-            className={`transition-all duration-[420ms] ease-out delay-150 ${
+            data-gsap="hero-swiper"
+            className={`will-change-transform transition-all duration-[420ms] ease-out delay-150 ${
               visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
           >
-            <div className="relative bg-[#3f0916] border border-[#dfd6c5]/30 p-8 shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-              {/* Imperfect organic gold kintsugi crack across corner */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 140 90"
-                fill="none"
-                className="absolute top-0 right-0 w-32 h-20 pointer-events-none"
-              >
-                <path
-                  d="M140 24 L104 30 L88 54 L48 64 L22 90"
-                  stroke="#D4AF37"
-                  strokeWidth="1.25"
-                />
-                <path
-                  d="M88 54 L106 78"
-                  stroke="#D4AF37"
-                  strokeWidth="0.85"
-                  strokeOpacity="0.7"
-                />
-              </svg>
-
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#dfd6c5]/20">
+            <div className="relative bg-[#3f0916]/95 border border-[#dfd6c5]/35 shadow-[0_8px_28px_rgba(0,0,0,0.28)]">
+              {/* Top Plaque Bar */}
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#dfd6c5]/20">
                 <span className="font-mono text-[10px] tracking-[0.18em] text-[#d4af37] uppercase flex items-center gap-2">
                   <Compass className="w-3.5 h-3.5" />
                   <span>Craft &amp; Execution</span>
                 </span>
-                <span className="font-mono text-[10px] text-[#e8dfce]/75">
-                  {time ? `${time} IST` : "BENGALURU"}
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-[10px] text-[#e8dfce]/80">
+                    {activeSlide.id} / {String(HERO_SLIDES.length).padStart(2, "0")}
+                  </span>
+                  <span className="h-3 w-px bg-[#dfd6c5]/25" />
+                  <span className="font-mono text-[10px] text-[#e8dfce]/75">
+                    {time ? `${time} IST` : "BENGALURU"}
+                  </span>
+                </div>
               </div>
 
-              <div className="mb-8">
-                <div className="font-mono text-[10px] tracking-[0.16em] text-[#d8a39d] uppercase mb-2">
-                  Vertical in Focus
+              {/* Embla Auto-Play Swiper Viewport */}
+              <div
+                className="relative overflow-hidden cursor-grab active:cursor-grabbing"
+                ref={emblaRef}
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Magnetic Media Group real campaign showcase"
+              >
+                <div className="flex">
+                  {HERO_SLIDES.map((slide, idx) => (
+                    <div
+                      key={slide.id}
+                      className="min-w-0 shrink-0 grow-0 basis-full relative h-[260px] sm:h-[300px] lg:h-[320px] bg-[#2a050e]"
+                    >
+                      <img
+                        src={slide.src}
+                        alt={slide.alt}
+                        loading={idx === 0 ? "eager" : "lazy"}
+                        fetchPriority={idx === 0 ? "high" : "auto"}
+                        className="w-full h-full object-cover select-none"
+                        draggable={false}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#3f0916]/85 via-transparent to-[#3f0916]/15 pointer-events-none" />
+                      <div className="absolute top-3 left-3 font-mono text-[9px] tracking-[0.18em] uppercase bg-[#3f0916]/88 text-[#d4af37] border border-[#d4af37]/50 px-2.5 py-1">
+                        {slide.location}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div
-                  key={channelIdx}
-                  className="font-display text-3xl sm:text-4xl text-[#f6f2e7] wabi-enter flex items-center gap-3"
+
+                {/* Prev / Next Arrows */}
+                <button
+                  type="button"
+                  onClick={scrollPrev}
+                  aria-label="Previous slide"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center bg-[#3f0916]/85 border border-[#dfd6c5]/35 text-[#f6f2e7] hover:bg-[#6b1022] hover:border-[#d4af37] transition-colors cursor-pointer"
                 >
-                  <Layers className="w-5 h-5 text-[#d4af37] shrink-0" />
-                  <span>{CHANNELS[channelIdx]}</span>
-                </div>
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={scrollNext}
+                  aria-label="Next slide"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center bg-[#3f0916]/85 border border-[#dfd6c5]/35 text-[#f6f2e7] hover:bg-[#6b1022] hover:border-[#d4af37] transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
 
-              {/* Asymmetric 2-column metric cells (no 3-col equal width) */}
-              <div className="grid grid-cols-[1.15fr_0.85fr] border-t border-[#dfd6c5]/20 pt-5 gap-6">
-                <div className="border-r border-[#dfd6c5]/20 pr-4">
-                  <div className="font-display text-4xl text-[#f6f2e7]">06</div>
-                  <div className="font-mono text-[10px] tracking-[0.14em] text-[#e8dfce]/75 uppercase mt-1">
-                    Media Divisions
+              {/* Active Slide Caption + Auto-Play Controls */}
+              <div className="p-5 sm:p-6">
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <div className="min-w-0">
+                    <div className="font-mono text-[10px] tracking-[0.16em] text-[#d8a39d] uppercase mb-1">
+                      Vertical in Focus
+                    </div>
+                    <div
+                      key={activeSlide.id}
+                      className="font-display text-2xl sm:text-3xl text-[#f6f2e7] wabi-enter flex items-center gap-2.5"
+                    >
+                      <Layers className="w-4 h-4 text-[#d4af37] shrink-0" />
+                      <span className="truncate">{activeSlide.channel}</span>
+                    </div>
+                    <p className="text-sm text-[#e8dfce]/80 mt-1">
+                      {activeSlide.caption}
+                    </p>
                   </div>
-                </div>
-                <div>
-                  <div className="font-display text-4xl text-[#d4af37]">360°</div>
-                  <div className="font-mono text-[10px] tracking-[0.14em] text-[#e8dfce]/75 uppercase mt-1">
-                    End-to-End
-                  </div>
-                </div>
-              </div>
 
-              <div className="mt-6 pt-4 border-t border-[#dfd6c5]/20 flex items-center justify-between font-mono text-[10px] text-[#e8dfce]/70 uppercase tracking-widest">
-                <span>Bengaluru HQ</span>
-                <span>Pan-India &amp; Global</span>
+                  <button
+                    type="button"
+                    onClick={() => setIsPaused((p) => !p)}
+                    aria-label={
+                      isPaused ? "Resume autoplay" : "Pause autoplay"
+                    }
+                    title={isPaused ? "Resume autoplay" : "Pause autoplay"}
+                    className="w-8 h-8 shrink-0 flex items-center justify-center border border-[#dfd6c5]/30 text-[#e8dfce] hover:border-[#d4af37] hover:text-[#d4af37] transition-colors cursor-pointer"
+                  >
+                    {isPaused ? (
+                      <Play className="w-3.5 h-3.5" />
+                    ) : (
+                      <Pause className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+
+                {/* Progress Bar Slide Indicators */}
+                <div
+                  className="grid grid-cols-5 gap-1.5 mb-5"
+                  role="tablist"
+                  aria-label="Choose campaign slide"
+                >
+                  {HERO_SLIDES.map((slide, idx) => {
+                    const isCurrent = idx === activeIdx;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isCurrent}
+                        aria-label={`Show slide ${idx + 1}: ${slide.channel}`}
+                        onClick={() => scrollTo(idx)}
+                        className="relative h-1 bg-[#dfd6c5]/20 overflow-hidden cursor-pointer group"
+                      >
+                        {isCurrent ? (
+                          <span
+                            key={`${activeIdx}-${autoplayActive}`}
+                            className="absolute inset-0 bg-[#d4af37] origin-left"
+                            style={
+                              autoplayActive
+                                ? {
+                                    animation: `hero-progress ${AUTOPLAY_INTERVAL_MS}ms linear forwards`,
+                                  }
+                                : undefined
+                            }
+                          />
+                        ) : (
+                          <span
+                            className={`absolute inset-0 transition-colors ${
+                              idx < activeIdx
+                                ? "bg-[#d4af37]/55"
+                                : "bg-transparent group-hover:bg-[#dfd6c5]/40"
+                            }`}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Asymmetric 2-column metric cells */}
+                <div className="grid grid-cols-[1.15fr_0.85fr] border-t border-[#dfd6c5]/20 pt-4 gap-5">
+                  <div className="border-r border-[#dfd6c5]/20 pr-4">
+                    <div className="font-display text-3xl text-[#f6f2e7]">
+                      06
+                    </div>
+                    <div className="font-mono text-[10px] tracking-[0.14em] text-[#e8dfce]/75 uppercase mt-0.5">
+                      Media Divisions
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-display text-3xl text-[#d4af37]">
+                      360°
+                    </div>
+                    <div className="font-mono text-[10px] tracking-[0.14em] text-[#e8dfce]/75 uppercase mt-0.5">
+                      End-to-End
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[#dfd6c5]/20 flex items-center justify-between font-mono text-[10px] text-[#e8dfce]/70 uppercase tracking-widest">
+                  <span>Bengaluru HQ</span>
+                  <span>Pan-India &amp; Global</span>
+                </div>
               </div>
             </div>
           </div>
