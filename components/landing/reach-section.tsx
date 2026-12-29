@@ -61,26 +61,26 @@ export function ReachSection() {
     <section
       id="reach"
       ref={ref}
-      className="py-16 md:py-24 lg:py-32 relative bg-[#F6E6B8] crackle-surface scroll-mt-[76px]"
+      className="py-16 md:py-24 lg:py-32 relative bg-[#e8dfce] crackle-surface scroll-mt-[76px]"
     >
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Asymmetric Header */}
         <div
           data-gsap="reveal"
-          className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-12 border-b border-[#D4AE6E]"
+          className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-end pb-10 mb-12 border-b border-[#c5b9a5]"
         >
           <div>
-            <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#EE7022] mb-4 block">
+            <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-4 block">
               08 / Our Reach
             </span>
-            <h2 className="font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.02] text-[#5B1A03]">
+            <h2 className="font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.02] text-[#4a0b17]">
               Local understanding.{" "}
-              <span className="font-display-italic text-[#EE7022]">
+              <span className="font-display-italic text-[#6b1022]">
                 Wider possibilities.
               </span>
             </h2>
           </div>
-          <p className="text-base text-[#783619] leading-[1.6] max-w-[72ch]">
+          <p className="text-base text-[#5a4245] leading-[1.6] max-w-[72ch]">
             Headquartered in Bengaluru, Magnetic Media Group works with brands
             across Karnataka, India and international markets through media
             coordination and execution partnerships.
@@ -91,7 +91,7 @@ export function ReachSection() {
         <div data-gsap="reveal" className="wabi-card overflow-hidden bg-[#ffffff]">
           <div className="overflow-x-auto">
             <div data-gsap="stagger" className="min-w-[680px]">
-              <div className="grid grid-cols-[180px_180px_1fr_180px_140px] border-b border-[#E6CA96] bg-[#FFF4D2] px-8 py-4">
+              <div className="grid grid-cols-[180px_180px_1fr_180px_140px] border-b border-[#dfd6c5] bg-[#f6f2e7] px-8 py-4">
                 {[
                   "MARKET",
                   "FOOTPRINT",
@@ -101,7 +101,7 @@ export function ReachSection() {
                 ].map((h) => (
                   <span
                     key={h}
-                    className="font-mono text-[9px] text-[#8C4B2B] tracking-widest font-medium"
+                    className="font-mono text-[9px] text-[#7a6265] tracking-widest font-medium"
                   >
                     {h}
                   </span>
@@ -113,51 +113,59 @@ export function ReachSection() {
                   key={c.zone}
                   data-gsap-item
                   onClick={() => setActive(i)}
-                  className={`cursor-pointer grid grid-cols-[180px_180px_1fr_180px_140px] px-8 py-5 border-b border-[#E6CA96] last:border-b-0 transition-colors duration-200 ${active === i ? "bg-[#5B1A03]" : "hover:bg-[#FFF4D2]"
-                    }`}
+                  className={`cursor-pointer grid grid-cols-[180px_180px_1fr_180px_140px] px-8 py-5 border-b border-[#dfd6c5] last:border-b-0 transition-colors duration-200 ${
+                    active === i ? "bg-[#6b1022]" : "hover:bg-[#f6f2e7]"
+                  }`}
                 >
                   <div className="flex items-center gap-3">
                     <span
-                      className={`w-2 h-2 transition-colors shrink-0 ${active === i ? "bg-[#FFC15C]" : "bg-[#D4AE6E]"
-                        }`}
+                      className={`w-2 h-2 transition-colors shrink-0 ${
+                        active === i ? "bg-[#d4af37]" : "bg-[#c5b9a5]"
+                      }`}
                     />
                     <span
-                      className={`font-display text-2xl ${active === i ? "text-[#FFF4D2]" : "text-[#5B1A03]"
-                        }`}
+                      className={`font-display text-2xl ${
+                        active === i ? "text-[#f6f2e7]" : "text-[#4a0b17]"
+                      }`}
                     >
                       {c.zone}
                     </span>
                   </div>
 
                   <span
-                    className={`font-mono text-[10px] tracking-wider self-center ${active === i ? "text-[#FFC15C]" : "text-[#8C4B2B]"
-                      }`}
+                    className={`font-mono text-[10px] tracking-wider self-center ${
+                      active === i ? "text-[#d4af37]" : "text-[#7a6265]"
+                    }`}
                   >
                     {c.scope}
                   </span>
 
                   <span
-                    className={`font-mono text-xs self-center pr-4 ${active === i ? "text-[#FFF4D2]" : "text-[#63260E]"
-                      }`}
+                    className={`font-mono text-xs self-center pr-4 ${
+                      active === i ? "text-[#f6f2e7]" : "text-[#4d383b]"
+                    }`}
                   >
                     {c.formats}
                   </span>
 
                   <span
-                    className={`font-mono text-[10px] self-center ${active === i ? "text-[#F6E6B8]" : "text-[#783619]"
-                      }`}
+                    className={`font-mono text-[10px] self-center ${
+                      active === i ? "text-[#e8dfce]" : "text-[#5a4245]"
+                    }`}
                   >
                     {c.mode}
                   </span>
 
                   <div className="flex items-center gap-2 self-center">
                     <div
-                      className={`flex-1 h-1.5 overflow-hidden ${active === i ? "bg-[#5B1A03]" : "bg-[#F6E6B8]"
-                        }`}
+                      className={`flex-1 h-1.5 overflow-hidden ${
+                        active === i ? "bg-[#3f0916]" : "bg-[#e8dfce]"
+                      }`}
                     >
                       <div
-                        className={`h-full transition-all duration-300 ${active === i ? "bg-[#FFC15C]" : "bg-[#EE7022]"
-                          }`}
+                        className={`h-full transition-all duration-300 ${
+                          active === i ? "bg-[#d4af37]" : "bg-[#6b1022]"
+                        }`}
                         style={{
                           width: `${c.reach}%`,
                           opacity: active === i ? 1 : 0.6,
@@ -165,8 +173,9 @@ export function ReachSection() {
                       />
                     </div>
                     <span
-                      className={`font-mono text-[10px] w-8 text-right ${active === i ? "text-[#FFF4D2]" : "text-[#783619]"
-                        }`}
+                      className={`font-mono text-[10px] w-8 text-right ${
+                        active === i ? "text-[#f6f2e7]" : "text-[#5a4245]"
+                      }`}
                     >
                       {c.reach}%
                     </span>
@@ -179,13 +188,13 @@ export function ReachSection() {
 
         {/* Bottom Reach Strip */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="font-mono text-xs tracking-[0.2em] text-[#5B1A03] uppercase">
-            Bengaluru <span className="text-[#FFC15C]">/</span> Karnataka{" "}
-            <span className="text-[#FFC15C]">/</span> Pan-India{" "}
-            <span className="text-[#FFC15C]">/</span> International Media
+          <div className="font-mono text-xs tracking-[0.2em] text-[#4a0b17] uppercase">
+            Bengaluru <span className="text-[#d4af37]">/</span> Karnataka{" "}
+            <span className="text-[#d4af37]">/</span> Pan-India{" "}
+            <span className="text-[#d4af37]">/</span> International Media
             Support
           </div>
-          <span className="annotation text-base text-[#783619]">
+          <span className="annotation text-base text-[#5a4245]">
             Coordinated multi-location brand presence
           </span>
         </div>
