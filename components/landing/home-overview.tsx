@@ -63,20 +63,20 @@ export function HomeOverview() {
   return (
     <>
       {/* 1. Concise Identity & Industries Snapshot */}
-      <section className="py-16 md:py-24 bg-[#f6f2e7] crackle-surface border-b border-[#dfd6c5]">
+      <section className="py-16 md:py-24 bg-[#FFF4D2] crackle-surface border-b border-[#E6CA96]">
         <div className="max-w-[1280px] mx-auto px-6">
           <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-start">
             <div data-gsap="reveal">
-              <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-3 block">
+              <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#EE7022] mb-3 block">
                 01 / One Integrated Partner
               </span>
-              <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] text-[#4a0b17] mb-5">
+              <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] text-[#5B1A03] mb-5">
                 Right visibility. Right audience.{" "}
-                <span className="font-display-italic text-[#6b1022]">
+                <span className="font-display-italic text-[#EE7022]">
                   Right impact.
                 </span>
               </h2>
-              <p className="text-lg text-[#5a4245] leading-[1.6] max-w-[72ch] mb-8">
+              <p className="text-lg text-[#783619] leading-[1.6] max-w-[72ch] mb-8">
                 Instead of coordinating six separate vendors, brands partner
                 with one unified team across outdoor billboards, print, digital
                 growth, websites, site branding and corporate events.
@@ -101,10 +101,10 @@ export function HomeOverview() {
 
             <div data-gsap="reveal" className="wabi-card bg-[#ffffff] p-8">
               <div data-gsap="line" className="kintsugi-line w-24 mb-5" />
-              <div className="font-mono text-[10px] tracking-[0.2em] text-[#6b1022] uppercase mb-3">
+              <div className="font-mono text-[10px] tracking-[0.2em] text-[#EE7022] uppercase mb-3">
                 CORE SECTORS WE SERVE
               </div>
-              <ul className="space-y-2.5 text-base text-[#4a0b17] mb-6">
+              <ul className="space-y-2.5 text-base text-[#5B1A03] mb-6">
                 {[
                   "Real Estate & Infrastructure",
                   "Education & Institutions",
@@ -113,16 +113,16 @@ export function HomeOverview() {
                 ].map((s) => (
                   <li
                     key={s}
-                    className="flex items-center gap-3 border-b border-[#ebe3d4] pb-2"
+                    className="flex items-center gap-3 border-b border-[#EFE0B0] pb-2"
                   >
-                    <span className="font-mono text-xs text-[#d4af37]">+</span>
+                    <span className="font-mono text-xs text-[#FFC15C]">+</span>
                     <span>{s}</span>
                   </li>
                 ))}
               </ul>
               <Link
                 href="/industries"
-                className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#6b1022] hover:underline inline-flex items-center gap-2"
+                className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#EE7022] hover:underline inline-flex items-center gap-2"
               >
                 <span>Explore all 06 industries</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -133,19 +133,19 @@ export function HomeOverview() {
       </section>
 
       {/* 2. Asymmetric Services Snapshot */}
-      <section className="py-16 md:py-24 bg-[#e8dfce] crackle-surface border-b border-[#c5b9a5]">
+      <section className="py-16 md:py-24 bg-[#F6E6B8] crackle-surface border-b border-[#D4AE6E]">
         <div className="max-w-[1280px] mx-auto px-6">
           <div
             data-gsap="reveal"
-            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-[#c5b9a5]"
+            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-[#D4AE6E]"
           >
             <div>
-              <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-3 block">
+              <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#EE7022] mb-3 block">
                 02 / Capabilities
               </span>
-              <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] text-[#4a0b17]">
+              <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] text-[#5B1A03]">
                 Six media divisions.{" "}
-                <span className="font-display-italic text-[#6b1022]">
+                <span className="font-display-italic text-[#EE7022]">
                   One roof.
                 </span>
               </h2>
@@ -172,26 +172,23 @@ export function HomeOverview() {
                   key={d.code}
                   href={d.href}
                   data-gsap-item
-                  className={`${span} wabi-card p-8 flex flex-col justify-between min-h-[210px] transition-all duration-200 ${
-                    isDark
-                      ? "bg-[#6b1022] text-[#f6f2e7] border-[#3f0916]"
-                      : "bg-[#ffffff] text-[#4a0b17] hover:border-[#6b1022]"
-                  }`}
+                  className={`${span} wabi-card p-8 flex flex-col justify-between min-h-[210px] transition-all duration-200 ${isDark
+                      ? "bg-[#5B1A03] text-[#FFF4D2] border-[#441202] hover:border-[#EE7022]"
+                      : "bg-[#ffffff] text-[#5B1A03] hover:border-[#EE7022]"
+                    }`}
                 >
                   <div className="flex items-center justify-between mb-6">
                     <span
-                      className={`font-mono text-xs px-2.5 py-0.5 border ${
-                        isDark
-                          ? "border-[#d4af37]/60 text-[#d4af37]"
-                          : "border-[#dfd6c5] text-[#6b1022]"
-                      }`}
+                      className={`font-mono text-xs px-2.5 py-0.5 border ${isDark
+                          ? "border-[#FFC15C]/60 text-[#FFC15C]"
+                          : "border-[#E6CA96] text-[#EE7022]"
+                        }`}
                     >
                       {d.code}
                     </span>
                     <span
-                      className={`font-mono text-[10px] tracking-[0.16em] uppercase ${
-                        isDark ? "text-[#d8a39d]" : "text-[#7a6265]"
-                      }`}
+                      className={`font-mono text-[10px] tracking-[0.16em] uppercase ${isDark ? "text-[#FFC15C]" : "text-[#8C4B2B]"
+                        }`}
                     >
                       {d.label}
                     </span>
@@ -207,19 +204,19 @@ export function HomeOverview() {
       </section>
 
       {/* 3. Founder Quote & Featured Gallery Strip */}
-      <section className="py-16 md:py-24 bg-[#3f0916] crackle-surface">
+      <section className="py-16 md:py-24 bg-[#5B1A03] crackle-surface">
         <div className="max-w-[1280px] mx-auto px-6">
           <div
             data-gsap="reveal"
-            className="border-l-2 border-[#d4af37] pl-6 py-2 mb-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+            className="border-l-2 border-[#FFC15C] pl-6 py-2 mb-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
           >
             <div>
-              <span className="font-mono text-[10px] tracking-[0.2em] text-[#d4af37] uppercase block mb-2">
+              <span className="font-mono text-[10px] tracking-[0.2em] text-[#FFC15C] uppercase block mb-2">
                 FOUNDER&apos;S NOTE · MADHUMITHA MAHADEVA
               </span>
-              <blockquote className="font-display text-3xl md:text-4xl text-[#f6f2e7]">
+              <blockquote className="font-display text-3xl md:text-4xl text-[#FFF4D2]">
                 &ldquo;Behind every billboard is{" "}
-                <span className="font-display-italic text-[#d8a39d]">
+                <span className="font-display-italic text-[#FFC15C]">
                   someone&apos;s dream.
                 </span>
                 &rdquo;
@@ -227,7 +224,7 @@ export function HomeOverview() {
             </div>
             <Link
               href="/about#founder"
-              className="border-[1.5px] border-[#d4af37]/70 text-[#f6f2e7] px-6 py-3 text-xs tracking-[0.08em] uppercase font-medium hover:bg-[#6b1022] transition-colors shrink-0 self-start lg:self-auto"
+              className="border-[1.5px] border-[#FFC15C]/80 text-[#FFF4D2] px-6 py-3 text-xs tracking-[0.08em] uppercase font-semibold hover:bg-[#EE7022] hover:text-[#5B1A03] hover:border-[#EE7022] transition-colors shrink-0 self-start lg:self-auto"
             >
               Read Full Story →
             </Link>
@@ -238,19 +235,19 @@ export function HomeOverview() {
             className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"
           >
             <div>
-              <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#d4af37] mb-2 block">
+              <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#FFC15C] mb-2 block">
                 03 / Live Execution Gallery
               </span>
-              <h2 className="font-display text-3xl md:text-5xl text-[#f6f2e7]">
+              <h2 className="font-display text-3xl md:text-5xl text-[#FFF4D2]">
                 Ideas, standing in{" "}
-                <span className="font-display-italic text-[#d8a39d]">
+                <span className="font-display-italic text-[#FFC15C]">
                   the real world.
                 </span>
               </h2>
             </div>
             <Link
               href="/work"
-              className="bg-[#f6f2e7] text-[#6b1022] px-6 py-3 text-xs font-semibold tracking-[0.08em] uppercase hover:bg-[#e8dfce] transition-colors self-start md:self-auto inline-flex items-center gap-2"
+              className="bg-[#EE7022] text-[#5B1A03] px-6 py-3 text-xs font-bold tracking-[0.08em] uppercase hover:bg-[#FFC15C] transition-colors self-start md:self-auto inline-flex items-center gap-2"
             >
               <span>Explore Full Gallery (16)</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -269,9 +266,9 @@ export function HomeOverview() {
                   key={photo.title}
                   href="/work"
                   data-gsap-item
-                  className={`${span} group border border-white/15 bg-[#350712] overflow-hidden hover:border-[#d4af37] transition-colors`}
+                  className={`${span} group border border-white/15 bg-[#441202] overflow-hidden hover:border-[#FFC15C] transition-colors`}
                 >
-                  <div className="h-56 sm:h-64 w-full overflow-hidden bg-[#4a0b1a]">
+                  <div className="h-56 sm:h-64 w-full overflow-hidden bg-[#6B2106]">
                     <img
                       src={photo.src}
                       alt={photo.alt}
@@ -281,14 +278,14 @@ export function HomeOverview() {
                   </div>
                   <div className="p-5 flex items-center justify-between gap-4 border-t border-white/10">
                     <div>
-                      <div className="font-mono text-[9px] tracking-[0.18em] text-[#d4af37] uppercase">
+                      <div className="font-mono text-[9px] tracking-[0.18em] text-[#FFC15C] uppercase">
                         {photo.event}
                       </div>
-                      <div className="font-display text-xl text-[#f6f2e7]">
+                      <div className="font-display text-xl text-[#FFF4D2]">
                         {photo.title}
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#d4af37] shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-[#FFC15C] shrink-0" />
                   </div>
                 </Link>
               );

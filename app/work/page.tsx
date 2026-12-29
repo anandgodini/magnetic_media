@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <main className="relative min-h-[100dvh] overflow-x-hidden bg-[#f6f2e7] text-[#4a0b17] selection:bg-[#6b1022] selection:text-[#f6f2e7]">
+    <main className="relative min-h-[100dvh] overflow-x-hidden bg-[#FFF4D2] text-[#5B1A03] selection:bg-[#EE7022] selection:text-[#5B1A03]">
       <div className="crackle-overlay" aria-hidden="true" />
       <Navigation />
       <PageHeader
