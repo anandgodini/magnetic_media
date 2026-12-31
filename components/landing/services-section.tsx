@@ -28,13 +28,13 @@ export interface ServiceDivision {
 const DIVISIONS: ServiceDivision[] = [
   {
     code: "A",
-    title: "OUTDOOR ADVERTISING | OOH & DOOH",
+    title: "OUT OF HOMES ADVERTISING | OOH & DOOH",
     shortTitle: "OOH & DOOH",
     headline: "Make your brand part of the city's landscape.",
     intro:
-      "Outdoor advertising is more than putting up a billboard. It is about understanding movement, audience behaviour, visibility and location intelligence. We help brands identify the right spaces, locations and formats to maximise their outdoor presence.",
+      "Out of Homes advertising is more than putting up a billboard. It is about understanding movement, audience behaviour, visibility and location intelligence. We help brands identify the right spaces, locations and formats to maximise their out of homes presence.",
     closing:
-      "From a single high-impact billboard to a multi-city outdoor campaign, we make your brand visible where it matters.",
+      "From a single high-impact billboard to a multi-city out of homes campaign, we make your brand visible where it matters.",
     image: {
       src: encodeURI(
         "/images/Billboard/WhatsApp Image 2026-12-28 at 7.35.53 PM.jpeg"
@@ -83,7 +83,7 @@ const DIVISIONS: ServiceDivision[] = [
       "Metro Branding",
       "Bus Shelter Advertising",
       "Pole & Street Furniture Branding",
-      "PFT & Large-Format Outdoor Media",
+      "PFT & Large-Format Out of Homes Media",
       "Direction Boards & Wayfinding",
       "No-Parking & Public Utility Boards",
       "Campaign Planning, Printing & Installation",

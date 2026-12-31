@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 
 const CATEGORIES = [
   "ALL",
-  "Outdoor & DOOH Campaigns",
+  "Out of Homes & DOOH Campaigns",
   "Print & Newspaper Advertising",
   "Real Estate & Site Branding",
   "Digital & Website Projects",
@@ -27,7 +27,7 @@ interface ShowcaseItem {
 const SHOWCASES: ShowcaseItem[] = [
   {
     id: "01",
-    category: "Outdoor & DOOH Campaigns",
+    category: "Out of Homes & DOOH Campaigns",
     badge: "PORTFOLIO CAPABILITY",
     title: "Highway & Arterial Corridor Hoardings",
     medium: "OOH & Large-Format Media",
@@ -37,7 +37,7 @@ const SHOWCASES: ShowcaseItem[] = [
   },
   {
     id: "02",
-    category: "Outdoor & DOOH Campaigns",
+    category: "Out of Homes & DOOH Campaigns",
     badge: "PORTFOLIO CAPABILITY",
     title: "Digital LED, Metro & BMTC Transit Networks",
     medium: "DOOH & Transit Media",
@@ -88,7 +88,7 @@ const SHOWCASES: ShowcaseItem[] = [
 ];
 
 const CAPABILITY_TAGS = [
-  "Outdoor Advertising & Large-Format Media",
+  "Out of Homes Advertising & Large-Format Media",
   "Digital LED Campaigns",
   "Transit & Metro Branding",
   "Newspaper & Print Campaigns",

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Magnetic Media Group",
     "OOH Advertising Bengaluru",
     "DOOH Advertising",
-    "Outdoor Billboards",
+    "Out of Homes Billboards",
     "Real Estate Site Branding",
     "Corporate Events India",
     "Digital Marketing Agency Bengaluru",

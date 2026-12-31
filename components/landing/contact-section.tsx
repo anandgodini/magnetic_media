@@ -74,7 +74,7 @@ const INDUSTRY_OPTIONS = [
 ];
 
 const SERVICE_OPTIONS = [
-  "Outdoor Advertising (OOH & DOOH)",
+  "Out of Homes Advertising (OOH & DOOH)",
   "Print & Newspaper Advertising",
   "Digital Marketing & Brand Growth",
   "Website Development & Digital Presence",

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const PILLAR_NODES = [
-  { code: "OOH", label: "Outdoor & DOOH" },
+  { code: "OOH", label: "Out of Homes & DOOH" },
   { code: "PRT", label: "Print & Newspaper" },
   { code: "DIG", label: "Digital Growth" },
   { code: "WEB", label: "Website Presence" },
@@ -98,7 +98,7 @@ export function WhoWeAreSection() {
                 roof.
               </p>
               <p>
-                Our expertise spans Outdoor and Digital Out-of-Home Advertising
+                Our expertise spans Out of Homes and Digital Out-of-Home Advertising
                 (OOH &amp; DOOH), print media, digital marketing, website
                 development, project and site branding, corporate events and
                 end-to-end brand execution.

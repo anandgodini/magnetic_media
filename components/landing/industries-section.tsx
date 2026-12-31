@@ -41,7 +41,7 @@ const INDUSTRIES = [
     desc: "Creating visibility and excitement around automotive brands.",
     solutions: [
       "Vehicle launch campaigns",
-      "Outdoor and transit advertising",
+      "Out of Homes and transit advertising",
       "LED advertising",
       "Showroom branding",
       "Digital campaigns",
@@ -55,7 +55,7 @@ const INDUSTRIES = [
     featured: false,
     desc: "Creating brand presence through premium communication and strategic visibility.",
     solutions: [
-      "Outdoor campaigns",
+      "Out of Homes campaigns",
       "Newspaper advertising",
       "Festival and seasonal campaigns",
       "Store branding",
@@ -71,7 +71,7 @@ const INDUSTRIES = [
     solutions: [
       "Retail branding",
       "Local-area advertising",
-      "Outdoor campaigns",
+      "Out of Homes campaigns",
       "Print promotions",
       "Digital campaigns",
       "Brand activations",

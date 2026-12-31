@@ -14,7 +14,7 @@ const PILLARS = [
     id: "02",
     tag: "UNDER ONE ROOF",
     title: "Integrated Capabilities",
-    desc: "Outdoor, print, digital, branding and events — multiple capabilities coordinated through one partner.",
+    desc: "Out of Homes, print, digital, branding and events — multiple capabilities coordinated through one partner.",
   },
   {
     id: "03",

@@ -195,7 +195,7 @@ export function FounderSection() {
 
               <p>
                 So I built Magnetic Media to be a partner who takes your dream as
-                seriously as you do. Today we bring outdoor, digital, print,
+                seriously as you do. Today we bring out of homes, digital, print,
                 branding, websites and events together under one roof.
               </p>
 
@@ -211,8 +211,8 @@ export function FounderSection() {
                   The vision was always bigger.
                 </span>
               </span>
-              <span className="font-mono text-[10px] tracking-widest text-[#d4af37] uppercase">
-                — MADHUMITHA MAHADEVA, FOUNDER
+              <span className="font-sans text-lg font-medium tracking-[0.02em] text-[#d4af37] shrink-0">
+                — Madhumitha Mahadeva, Founder
               </span>
             </div>
           </div>

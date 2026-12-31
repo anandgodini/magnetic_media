@@ -19,9 +19,9 @@ export default function AboutPage() {
       <Navigation />
       <PageHeader
         code="ABOUT MAGNETIC MEDIA GROUP"
-        title="More Than Advertising."
-        italicTitle="Your Brand Partner."
-        subtitle="We bring outdoor, print, digital, branding, websites and events together under one integrated roof."
+        title="WE MAKE BRANDS"
+        italicTitle="Magnetic in the Real World."
+        subtitle="Skip the noise. OWN THE ATTENTION. MAKE YOUR BRAND Impossible to Miss."
       />
       <WhoWeAreSection />
       <WhyUsSection />

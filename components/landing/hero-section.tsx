@@ -27,7 +27,7 @@ interface HeroSlide {
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: "01",
-    channel: "Outdoor & DOOH",
+    channel: "Out of Homes & DOOH",
     caption: "Iconic Curved Corner LED & Luxury Hoardings",
     location: "Prime City Junctions",
     src: encodeURI("/images/hero_section/1 (1).jpeg"),
@@ -56,6 +56,16 @@ const HERO_SLIDES: HeroSlide[] = [
     location: "High-Traffic City Corridors",
     src: encodeURI("/images/hero_section/1 (4).jpeg"),
     alt: "Large-format Prestige Oasis real estate hoarding overlooking golden-hour urban flyover traffic",
+  },
+  {
+    id: "05",
+    channel: "BMTC Bus Branding",
+    caption: "Full-Wrap City Fleet & Moving Transit Visibility",
+    location: "Bengaluru Transit Corridors",
+    src: encodeURI(
+      "/images/Bus branding/WhatsApp Image 2026-12-28 at 7.42.33 PM.jpeg"
+    ),
+    alt: "Real Bengaluru BMTC city bus wrapped edge-to-edge with vibrant brand campaign graphics",
   },
 ];
 
@@ -221,7 +231,7 @@ export function HeroSection() {
                 brand experiences.
               </p>
               <p className="text-base text-[#e8dfce]/85 max-w-[68ch] leading-[1.6] mb-8">
-                From high-visibility billboards and outdoor campaigns to digital
+                From high-visibility billboards and out of homes campaigns to digital
                 platforms, corporate events and complete on-ground branding, we
                 create opportunities for brands to be seen, experienced and
                 remembered.
@@ -368,7 +378,7 @@ export function HeroSection() {
 
                 {/* Progress Bar Slide Indicators */}
                 <div
-                  className="grid grid-cols-4 gap-1.5 mb-5"
+                  className="grid grid-cols-5 gap-1.5 mb-5"
                   role="tablist"
                   aria-label="Choose campaign slide"
                 >

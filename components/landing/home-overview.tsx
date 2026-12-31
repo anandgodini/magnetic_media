@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 const FEATURED_DIVISIONS = [
   {
     code: "01",
-    label: "Outdoor & DOOH",
+    label: "Out of Homes & DOOH",
     title: "Billboards, transit wraps & digital LED networks.",
     href: "/services",
     image: encodeURI(
@@ -94,7 +94,7 @@ export function HomeOverview() {
               </h2>
               <p className="text-lg text-[#5a4245] leading-[1.6] max-w-[72ch] mb-8">
                 Instead of coordinating six separate vendors, brands partner
-                with one unified team across outdoor billboards, print, digital
+                with one unified team across out of homes billboards, print, digital
                 growth, websites, site branding and corporate events.
               </p>
               <div className="flex flex-wrap gap-4">
@@ -242,7 +242,74 @@ export function HomeOverview() {
         </div>
       </section>
 
-      {/* 3. Founder Quote & Featured Gallery Strip */}
+      {/* 3. Out-of-Home Philosophy / Brand Manifesto */}
+      <section className="py-16 md:py-24 bg-[#f6f2e7] crackle-surface border-b border-[#dfd6c5]">
+        <div className="max-w-[1280px] mx-auto px-6">
+          <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-14 items-start">
+            <div data-gsap="reveal">
+              <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6b1022] mb-4 block">
+                03 / Why Out-of-Home
+              </span>
+              <h2 className="font-display text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.03] text-[#4a0b17] mb-6">
+                The Power to Be Seen.{" "}
+                <span className="font-display-italic text-[#6b1022] block mt-1">
+                  The Power to Be Remembered.
+                </span>
+              </h2>
+
+              <div data-gsap="line" className="kintsugi-line w-32 mb-6" />
+
+              <div className="border-l-2 border-[#d4af37] pl-5 py-1.5 space-y-2">
+                <p className="font-display text-xl md:text-2xl text-[#4a0b17] leading-[1.35]">
+                  Because visibility creates familiarity.
+                </p>
+                <p className="font-display text-xl md:text-2xl text-[#4a0b17] leading-[1.35]">
+                  Familiarity builds trust.
+                </p>
+                <p className="font-display-italic text-xl md:text-2xl text-[#6b1022] leading-[1.35]">
+                  And trust creates brands people believe in.
+                </p>
+              </div>
+            </div>
+
+            <div
+              data-gsap="reveal"
+              className="wabi-card bg-[#ffffff] p-8 lg:p-10 space-y-5"
+            >
+              <p className="text-base md:text-lg text-[#4d383b] leading-[1.7] max-w-[70ch]">
+                In a world where people scroll past thousands of advertisements,
+                Out-of-Home media gives your brand something digital cannot
+                always deliver — a physical presence in people&apos;s everyday
+                lives.
+              </p>
+              <p className="text-base md:text-lg text-[#4d383b] leading-[1.7] max-w-[70ch]">
+                At Magnetic Media, we put brands where life happens. From
+                high-impact billboards and striking wallscapes to strategic
+                out of homes locations and powerful media placements, we turn
+                everyday spaces into extraordinary brand experiences.
+              </p>
+              <p className="text-base md:text-lg text-[#4d383b] leading-[1.7] max-w-[70ch]">
+                We don&apos;t just find spaces for advertisements. We find
+                opportunities for brands to become part of people&apos;s
+                journeys, conversations, and memories.
+              </p>
+
+              <div className="border-t border-[#ebe3d4] pt-5 mt-2">
+                <p className="annotation text-lg md:text-xl text-[#4a0b17] leading-[1.5]">
+                  Because great advertising isn&apos;t just about reaching
+                  people. It&apos;s about making people{" "}
+                  <span className="text-[#6b1022] font-semibold">
+                    notice, remember, and talk
+                  </span>{" "}
+                  about your brand.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Founder Quote & Featured Gallery Strip */}
       <section className="py-16 md:py-24 bg-[#3f0916] crackle-surface">
         <div className="max-w-[1280px] mx-auto px-6">
           <div
@@ -275,7 +342,7 @@ export function HomeOverview() {
           >
             <div>
               <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#d4af37] mb-2 block">
-                03 / Live Execution Gallery
+                04 / Live Execution Gallery
               </span>
               <h2 className="font-display text-3xl md:text-5xl text-[#f6f2e7]">
                 Ideas, standing in{" "}
